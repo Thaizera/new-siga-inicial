@@ -15,7 +15,7 @@ package siga;
 public class Aluno {
 
     // Atributos públicos: violação do encapsulamento.
-    private String nome;
+    public String nome;
     public String matricula;
     public double media;
     public boolean ativo;
