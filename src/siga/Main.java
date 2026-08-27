@@ -1,54 +1,25 @@
 package siga;
 
-/**
- * Ponto de entrada do SIGA (código INICIAL).
- *
- * Esta classe demonstra os problemas do código atual, que servirão de
- * ponto de partida para a atividade prática da Aula 1.
- */
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("=== SIGA - Sistema de Gestão Acadêmica Simplificado ===");
-        System.out.println("Versão INICIAL (a ser refatorada na Aula 1)\n");
+        System.out.println("--- Testando Sistema SIGA (Aula 1) ---");
 
-        // Criação de um aluno. Como não há construtor, preenchemos campo a campo.
-        Aluno a1 = new Aluno();
-        a1.nome = "Maria Silva";
-        a1.matricula = "2026001";
-        a1.media = 8.5;
-        a1.ativo = true;
+        // Criando o professor
+        Professor prof = new Professor("Vagner Santos", "REG123", true);
 
-        // PROBLEMA 1: nada impede um estado inválido.
-        // A linha abaixo atribui uma média impossível, e o objeto aceita.
-        Aluno a2 = new Aluno();
-        a2.nome = "João Souza";
-        a2.matricula = "2026002";
-        a2.media = -5;      // média inválida: não deveria ser permitida
-        a2.ativo = true;
+        // Criando alunos com teste de validação de média
+        Aluno aluno1 = new Aluno("Thais", "2026001", 9.5, true);
+        Aluno aluno2 = new Aluno("Carlos", "2026002", 15.0, true); // Deve disparar erro de validação!
 
-        // PROBLEMA 2: o estado interno pode ser alterado por qualquer código,
-        // sem nenhuma validação ou controle.
-        a1.media = 15;      // média maior que 10: também deveria ser impedida
+        // Criando a turma e adicionando os alunos
+        Turma turma = new Turma("TP2-2026", prof);
+        turma.adicionarAluno(aluno1);
 
-        imprimirAluno(a1);
-        imprimirAluno(a2);
-
-        Professor p1 = new Professor();
-        p1.nome = "Ana Pereira";
-        p1.siape = "SP12345";
-        p1.ativo = true;
-        System.out.println("Professor: " + p1.nome + " (SIAPE " + p1.siape + ")");
-
-        System.out.println("\nObserve que o programa aceitou médias inválidas (-5 e 15).");
-        System.out.println("Sua tarefa na Aula 1 é refatorar este código para impedir isso.");
-    }
-
-    // Método utilitário para exibir os dados de um aluno.
-    private static void imprimirAluno(Aluno aluno) {
-        System.out.println("Aluno: " + aluno.nome
-                + " | Matrícula: " + aluno.matricula
-                + " | Média: " + aluno.media
-                + " | Ativo: " + (aluno.ativo ? "sim" : "não"));
+        System.out.println("\nTurma: " + turma.getCodigo());
+        System.out.println("Professor: " + turma.getProfessor().getNome());
+        System.out.println("Quantidade de alunos na turma: " + turma.getAlunos().size());
+        System.out.println("Aluno 1: " + aluno1.getNome() + " | Média: " + aluno1.getMedia());
+        System.out.println("Aluno 2: " + aluno2.getNome() + " | Média ajustada: " + aluno2.getMedia());
     }
 }
