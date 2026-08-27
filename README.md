@@ -54,3 +54,13 @@ Consulte a ficha da atividade prática da Aula 1. Em resumo, você deverá:
 ## Padrão de entrega
 
 Siga as regras da ficha de atividade prática: identificadores em português, código formatado, entrega no repositório Git com README e commits descritivos.
+
+## Resolução da Atividade Prática (Aula 1)
+
+### Análise da Violação de Encapsulamento (Etapa 1)
+
+A classe `Aluno` original violava o pilar do encapsulamento porque todos os seus atributos (`nome`, `matricula`, `media`, `ativo`) estavam declarados como `public`[cite: 1]. 
+
+Isso permitia a alteração direta dos dados sem nenhuma validação. Com isso, o objeto podia ficar em um estado inválido — como aceitar uma média negativa ou maior que 10[cite: 1]. 
+
+A refatoração protegeu os atributos tornando-os `private` e adicionou regras no método `setMedia()` para aceitar apenas notas entre 0.0 e 10.0.
