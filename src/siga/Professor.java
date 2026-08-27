@@ -1,16 +1,21 @@
 package siga;
 
-/**
- * Código INICIAL da disciplina.
- *
- * Observe que Aluno e Professor repetem os atributos "nome" e "matricula"/"registro".
- * Na atividade da Aula 1, essa duplicação será eliminada com a criação de uma
- * superclasse comum (Pessoa), aplicando herança.
- */
-public class Professor {
+// Professor herda nome e ativo da classe Pessoa
+public class Professor extends Pessoa {
 
-    // Atributos públicos: mesma violação de encapsulamento da classe Aluno.
-    public String nome;
-    public String siape;
-    public boolean ativo;
+    private String registro;
+
+    public Professor(String nome, String registro, boolean ativo) {
+        // Envia nome e ativo para a superclasse Pessoa
+        super(nome, ativo);
+        this.registro = registro;
+    }
+
+    public String getRegistro() {
+        return registro;
+    }
+
+    public void setRegistro(String registro) {
+        this.registro = registro;
+    }
 }
